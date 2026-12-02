@@ -1,11 +1,21 @@
+import logging
 import shutil
 import subprocess
 
-COUNTRIES = ["Germany", "Finland", "Netherlands", "Poland", "Czechia", "Kazakhstan"]
+logger = logging.getLogger(__name__)
+
+COUNTRIES: list[str] = [
+    "Germany",
+    "Finland",
+    "Netherlands",
+    "Poland",
+    "Czechia",
+    "Kazakhstan",
+]
 
 
 def bootstrap_mirrors() -> None:
-    print("[bootstrap] Setting up mirrors...")
+    logger.info("Setting up mirrors...")
     _ensure_reflector()
     subprocess.run(
         [
@@ -28,7 +38,8 @@ def bootstrap_mirrors() -> None:
 
 def _ensure_reflector() -> None:
     if shutil.which("reflector") is None:
-        print("[bootstrap] Installing reflector...")
+        logger.info("Installing reflector...")
+
         subprocess.run(
-            ["sudo", "pacman", "-Sy", "--noconfirm", "reflector"], check=True
+            ["sudo", "pacman", "-S", "--needed", "--noconfirm", "reflector"], check=True
         )

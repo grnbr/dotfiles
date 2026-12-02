@@ -64,7 +64,12 @@ def _unit_files(folder: Path) -> list[Path]:
 
 def _link_unit(unit: Path, dir_name: str) -> None:
     dest = DEST_DIRS[dir_name]
+    link = dest / unit.name
     sudo = _sudo_prefix(dir_name)
+
+    if link.is_symlink() and link.resolve() == unit.resolve():
+        logger.info("OK: %s already linked", unit.name)
+        return
 
     subprocess.run([*sudo, "mkdir", "-p", str(dest)], check=True)
     subprocess.run([*sudo, "ln", "-sf", str(unit), str(dest / unit.name)], check=True)

@@ -7,7 +7,7 @@ from setups_py.shared.paths import REPO_ROOT
 logger = logging.getLogger(__name__)
 
 
-COMMON_DIRS = [
+COMMON_DIRS: list[Path] = [
     Path(__file__).parent / "common",
     REPO_ROOT / "setups_py/shared/jobs/common",
     REPO_ROOT / "setups_py/shared/jobs/common/for-clean-systems",
@@ -26,7 +26,7 @@ def _job_files(folder: Path) -> list[Path]:
     if not folder.is_dir():
         return []
 
-    return [file for file in folder.glob("*.py") if not file.name.startswith("_")]
+    return sorted(file for file in folder.glob("*.py") if not file.name.startswith("_"))
 
 
 def _run_job(job_file: Path) -> None:

@@ -11,6 +11,8 @@ CONFIGS_DIR = REPO_ROOT / "configs"
 DEST_DIR = Path.home() / ".config"
 BACKUP_DIR = Path.home() / ".config.bak"
 
+SKIPPED_MAIN = {"systemd"}
+
 
 def apply_config(config_name: str) -> None:
     source = CONFIGS_DIR / config_name
@@ -20,6 +22,10 @@ def apply_config(config_name: str) -> None:
         logger.warning("SKIP: %s not found", source.name)
         return
 
+    if target.is_symlink() and target.resolve() == source.resolve():
+        logger.info("OK: %s already linked", target.name)
+        return
+
     DEST_DIR.mkdir(parents=True, exist_ok=True)
     BACKUP_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -27,13 +33,14 @@ def apply_config(config_name: str) -> None:
     _remove(target)
 
     target.symlink_to(source)
+    logger.info("LINKED: %s -> %s", target, source)
 
 
 def _backup(target: Path) -> None:
     if not target.exists() and not target.is_symlink():
         return
 
-    backup = BACKUP_DIR / f"{target.name}.{int(time.time())}"
+    backup = BACKUP_DIR / f"{target.name}.{time.time_ns()}"
 
     if target.is_dir() and not target.is_symlink():
         shutil.copytree(target, backup, symlinks=True)
@@ -46,9 +53,6 @@ def _remove(target: Path) -> None:
         target.unlink()
     elif target.is_dir():
         shutil.rmtree(target)
-
-
-SKIPPED_MAIN = {"systemd"}
 
 
 def apply_configs(*optional_names: str) -> None:
@@ -80,3 +84,4 @@ def unlink_config(config_name: str) -> None:
         return
 
     target.unlink()
+    logger.info("UNLINKED: %s -> %s", target, source)
