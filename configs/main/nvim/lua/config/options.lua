@@ -1,12 +1,16 @@
--- lua/config/options.lua
-vim.opt.tabstop = 2 -- tab = 2 spaces
-vim.opt.shiftwidth = 2 -- indent = 2 spaces
-vim.opt.expandtab = true -- use spaces instead of tab character
+-- Options are automatically loaded before lazy.nvim startup
+-- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
+-- Add any additional options here
+
 vim.opt.wrap = true
 vim.opt.linebreak = true
 vim.opt.breakindent = true
 
-vim.opt.number = true
-vim.opt.relativenumber = true
 vim.opt.clipboard = "unnamedplus"
+vim.g.autoformat = true
 vim.opt.shell = "/bin/zsh"
+
+vim.o.autoread = true
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
+  command = "checktime",
+})

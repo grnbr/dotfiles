@@ -18,10 +18,10 @@ alias тру="trans ru:en"
 alias brin='setsid brave-browser --incognito >/dev/null 2>&1 &'
 alias frin='setsid firefox --private-window >/dev/null 2>&1 &'
 alias cin='setsid chromium-browser --incognito >/dev/null 2>&1 &'
-alias lv='NVIM_APPNAME=nvim-lazy nvim'
-alias ni='NVIM_APPNAME=nvim-ide nvim'
-alias kv='NVIM_APPNAME=nvim-kickstarter nvim'
-alias vi='nvim'
+alias lv='nvim'
+# alias ni='NVIM_APPNAME=nvim-ide nvim'
+# alias kv='NVIM_APPNAME=nvim-kickstarter nvim'
+# alias vi='nvim'
 alias prvzsh='HISTFILE=/dev/null HISTSIZE=0 SAVEHIST=0 zsh'
 
 alias gcl="wl-copy < /mnt/linuxdisk/my-stuff/programming/jobs/cover-letter.txt"
