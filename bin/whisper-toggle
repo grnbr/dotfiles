@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+PIDFILE=/tmp/whisper-rec.pid
+AUDIO=/tmp/whisper-rec.wav
+MODEL="$HOME/.local/share/whisper/ggml-base.en.bin"
+
+main() {
+  if [ -f "$PIDFILE" ]; then
+    stop_and_type
+  else
+    start_recording
+  fi
+}
+
+start_recording() {
+  pw-record --rate 16000 --channels 1 "$AUDIO" &
+  echo $! > "$PIDFILE"
+
+  notify "Recording..."
+}
+
+notify() {
+  if command -v notify-send > /dev/null; then
+    notify-send -t 1000 "$1"
+  fi
+}
+
+stop_and_type() {
+  kill "$(cat "$PIDFILE")"
+  rm "$PIDFILE"
+  sleep 0.2
+
+  text=$(nice whisper-cli -m "$MODEL" -f "$AUDIO" -nt -np | sed 's/^ *//' | tr '\n' ' ')
+  wtype "$text"
+}
+
+main

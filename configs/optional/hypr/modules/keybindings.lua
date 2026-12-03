@@ -269,3 +269,5 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("grim -t ppm - | satty --file
 -- Edit clipboard
 hl.bind(mainMod .. " + ALT + S", hl.dsp.exec_cmd("~/.local/bin/satty-edit-clipboard"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -a -n -r"))
+
+hl.bind(mainMod .. " + ALT + D", hl.dsp.exec_cmd("~/.local/bin/whisper-toggle"))
