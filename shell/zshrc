@@ -7,8 +7,6 @@ zstyle ':omz:plugins:nvm' lazy yes
 plugins=(
   nvm
   git 
-  zsh-autosuggestions 
-  zsh-syntax-highlighting 
   fzf
 )
 
@@ -31,4 +29,16 @@ fi
 
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
+
+external_plugins=(
+  zsh-autosuggestions
+  zsh-syntax-highlighting
+)
+
+for name in $external_plugins; do
+  for dir in /usr/share/zsh/plugins/$name /usr/share/$name $ZSH/custom/plugins/$name; do
+    [[ -f $dir/$name.zsh ]] && source $dir/$name.zsh && break
+  done
+done
+
 # . "$HOME/.deno/env"
