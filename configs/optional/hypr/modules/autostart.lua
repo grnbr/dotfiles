@@ -39,6 +39,7 @@ local function start_common()
 	hl.exec_cmd("brave --incognito", { workspace = "1 silent" })
 	hl.exec_cmd("Telegram", { workspace = "8 silent" })
 	hl.exec_cmd("discord", { workspace = "8 silent" })
+	hl.exec_cmd("steam -silent")
 
 	hl.dispatch(hl.dsp.focus({ workspace = "10" }))
 end
