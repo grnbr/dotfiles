@@ -8,7 +8,12 @@ vim.opt.breakindent = true
 
 vim.opt.clipboard = "unnamedplus"
 vim.g.autoformat = true
-vim.opt.shell = "/bin/zsh"
+
+if vim.fn.has("win32") == 1 then
+  vim.opt.shell = "pwsh"
+else
+  vim.opt.shell = "/bin/zsh"
+end
 
 vim.o.autoread = true
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
