@@ -108,8 +108,8 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "zathura-opaque",
-	match = { class = "^org\\.pwmt\\.zathura$" },
+	name = "opaque-apps",
+	match = { class = "^(org\\.pwmt\\.zathura|mpv)$" },
 	opacity = "1.0 override 1.0 override",
 })
 -- windowrulev2 = float, class:^(floating-terminal)$

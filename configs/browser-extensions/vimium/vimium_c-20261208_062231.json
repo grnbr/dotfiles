@@ -1,0 +1,38 @@
+{
+	"name": "Vimium C",
+	"@time": "12/8/2026, 6:22:31 AM",
+	"time": 1796700151556,
+	"environment": {
+		"extension": "2.13.3",
+		"platform": "linux",
+		"firefox": 161
+	},
+	"exclusionRules": [
+		{
+			"passKeys": "",
+			"pattern": ":https://mail.google.com/"
+		},
+		{
+			"passKeys": "; h j k l r ",
+			"pattern": ":https://music.youtube.com/"
+		},
+		{
+			"passKeys": "< > N h j k l t ",
+			"pattern": ":https://www.zyoutube.com/"
+		},
+		{
+			"passKeys": "",
+			"pattern": ":https://www.figma.com/"
+		},
+		{
+			"passKeys": "< > N h j k l t ",
+			"pattern": ":https://www.youtube.com/"
+		}
+	],
+	"grabBackFocus": true,
+	"keyLayout": 26,
+	"smoothScroll": false,
+	"vimSync": true,
+	"ignoreKeyboardLayout": 1,
+	"ignoreCapsLock": 2
+}
