@@ -1,5 +1,6 @@
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 --
+local ensure_app
 local programs = require("modules.programs")
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
@@ -271,3 +272,34 @@ hl.bind(mainMod .. " + ALT + S", hl.dsp.exec_cmd("~/.local/bin/satty-edit-clipbo
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -a -n -r"))
 
 hl.bind(mainMod .. " + ALT + D", hl.dsp.exec_cmd("~/.local/bin/whisper-toggle"))
+
+hl.bind(mainMod .. " + F4", function()
+	hl.dispatch(hl.dsp.focus({ workspace = "4" }))
+
+	if not find_window("org.pwmt.zathura") then
+		hl.exec_cmd("zathura", { workspace = "4", tile = true })
+	end
+
+	if not find_window("kitty") then
+		hl.timer(function()
+			local zathura = find_window("org.pwmt.zathura")
+			if zathura then
+				hl.dispatch(hl.dsp.focus({ window = zathura }))
+			end
+
+			hl.dispatch(hl.dsp.layout("preselect d"))
+			hl.exec_cmd(
+				[[kitty trans -sp -shell -player "mpv --no-config --no-video --vo=null --volume=50" :ru]],
+				{ workspace = "4", tile = true }
+			)
+		end, { timeout = 600, type = "oneshot" })
+	end
+end)
+
+find_window = function(class)
+	for _, w in ipairs(hl.get_workspace_windows("4")) do
+		if w.class == class then
+			return w
+		end
+	end
+end
