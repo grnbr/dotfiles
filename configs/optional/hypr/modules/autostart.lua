@@ -36,7 +36,7 @@ local function start_common()
 	-- other apps, silent so they don't steal focus
 	hl.exec_cmd(programs.terminal, { workspace = "2 silent" })
 	hl.exec_cmd("firefox", { workspace = "3 silent" })
-	hl.exec_cmd("brave --incognito", { workspace = "1 silent" })
+	-- hl.exec_cmd("brave --incognito", { workspace = "1 silent" })
 	hl.exec_cmd("Telegram", { workspace = "8 silent" })
 	hl.exec_cmd("discord", { workspace = "8 silent" })
 	hl.exec_cmd("steam -silent")

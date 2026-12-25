@@ -80,13 +80,11 @@
 (session-info "toplevel"
     (factory-entry "gimp-file-open-dialog")
     (position 0 0)
-    (size 1260 1323)
-    (monitor 0))
+    (size 1260 638))
 (session-info "toplevel"
     (factory-entry "gimp-file-export-dialog")
     (position 0 0)
-    (size 1260 1323)
-    (monitor 0))
+    (size 1260 1323))
 (session-info "toplevel"
     (factory-entry "gimp-toolbox-color-dialog")
     (position 0 135))
@@ -96,25 +94,21 @@
 (session-info "toplevel"
     (factory-entry "gimp-action-search-dialog")
     (position 0 0)
-    (size 2510 1360)
-    (monitor 0))
+    (size 2510 1360))
 (session-info "toplevel"
     (factory-entry "gimp-operation-tool-dialog")
-    (position 0 0)
-    (monitor 0))
+    (position 0 0))
 (session-info "toplevel"
     (factory-entry "gimp-levels-tool-dialog")
     (position 0 0)
     (size 539 549))
 (session-info "toplevel"
     (factory-entry "gimp-brightness-contrast-tool-dialog")
-    (position 0 0)
-    (monitor 0))
+    (position 0 0))
 (session-info "toplevel"
     (factory-entry "gimp-file-save-dialog")
     (position 0 0)
-    (size 2520 1323)
-    (monitor 0))
+    (size 2520 1323))
 
 (hide-docks no)
 (single-window-mode yes)

@@ -4180,6 +4180,66 @@
   <resource identifier="external:/usr/share/fonts/noto/NotoZnamennyMusicalNotation-Regular.ttf//Noto Znamenny Musical Notation Regular" checksum="(null)">
   </resource>
 
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-Bold.ttf//Open Sans Bold" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-BoldItalic.ttf//Open Sans Bold Italic" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-CondensedBold.ttf//Open Sans Condensed Bold" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-CondensedBoldItalic.ttf//Open Sans Condensed Bold Italic" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-CondensedExtraBold.ttf//Open Sans Condensed ExtraBold" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-CondensedExtraBoldItalic.ttf//Open Sans Condensed ExtraBold Italic" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-CondensedItalic.ttf//Open Sans Condensed Italic" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-CondensedLight.ttf//Open Sans Condensed Light" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-CondensedLightItalic.ttf//Open Sans Condensed Light Italic" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-CondensedRegular.ttf//Open Sans Condensed Regular" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-CondensedSemiBold.ttf//Open Sans Condensed SemiBold" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-CondensedSemiBoldItalic.ttf//Open Sans Condensed SemiBold Italic" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-ExtraBold.ttf//Open Sans ExtraBold" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-ExtraBoldItalic.ttf//Open Sans ExtraBold Italic" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-Italic.ttf//Open Sans Italic" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-Light.ttf//Open Sans Light" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-LightItalic.ttf//Open Sans Light Italic" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-Regular.ttf//Open Sans Regular" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-SemiBold.ttf//Open Sans SemiBold" checksum="(null)">
+  </resource>
+
+  <resource identifier="external:/usr/share/fonts/TTF/OpenSans-SemiBoldItalic.ttf//Open Sans SemiBold Italic" checksum="(null)">
+  </resource>
+
   <resource identifier="external:/usr/share/fonts/gsfonts/P052-Bold.otf//P052 Bold" checksum="(null)">
   </resource>
 
